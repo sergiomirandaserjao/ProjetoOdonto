@@ -1,0 +1,31 @@
+/ProjetoOdonto/
+  /Controllers/
+    ClientController.cs
+  /Models/
+    Client.cs
+    Phone.cs
+  /Mappings/
+    ClientMap.cs
+    PhoneMap.cs
+  /Repositories/
+    IGenericRepository.cs
+    GenericRepository.cs
+    ClientRepository.cs
+  /Services/
+    ClientService.cs
+  /NHibernate/
+    NHibernateHelper.cs
+  /Views/Client/
+    Index.cshtml
+    Create.cshtml
+    Edit.cshtml
+    Details.cshtml
+    Delete.cshtml
+  /Content/
+  /Scripts/
+  web.config
+  appsettings (opcional)
+  docker-compose.yml (opcional)
+
+
+

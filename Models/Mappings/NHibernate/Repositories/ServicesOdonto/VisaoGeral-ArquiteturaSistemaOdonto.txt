@@ -1,0 +1,31 @@
+Visão geral (Arquitetura do Sistema Odonto)
+
+Camadas:
+
+Models (entidades): Cliente, Telefone
+
+Mappings (Fluent NHibernate)
+
+Repositório (NHibernate session management)
+
+Serviço (business rules + cache)
+
+Controllers MVC (Views Razor .cshtml)
+
+Infra: NHibernate config, Redis cache provider (StackExchange.Redis)
+
+Fluxo de leitura de cliente:
+
+ClienteService.GetById(id) → checa Redis (por cliente:{id}).
+
+Se não existir no Redis → busca no SQL via NHibernate → serializa e grava no Redis.
+
+Retorna objeto deserializado.
+
+Fluxo de gravação/atualização:
+
+Salvar/Atualizar no DB via NHibernate → gravar/atualizar cache Redis (chave cliente:{id}).
+
+Deleção:
+
+Deletar DB → remover chave do Redis.

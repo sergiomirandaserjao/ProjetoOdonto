@@ -1,0 +1,13 @@
+CREATE TABLE clients (
+    id uuid PRIMARY KEY,
+    nome varchar(255) NOT NULL,
+    sexo varchar(50),
+    endereco text
+);
+
+CREATE TABLE phones (
+    id uuid PRIMARY KEY,
+    numero varchar(50),
+    ativo boolean default false,
+    client_id uuid NOT NULL REFERENCES clients(id) ON DELETE CASCADE
+);
